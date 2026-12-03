@@ -29,6 +29,7 @@ class Main {
       System.out.println("Current Balance : " + balance);
       System.out.print("Enter bet Amount: ");
       betAmount = scanner.nextDouble();
+      scanner.nextLine();
 
       if (betAmount < 0) {
         System.out.println("Bet amount can't be less than 0!!");

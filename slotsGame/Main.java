@@ -78,24 +78,24 @@ class Main {
 
   static double getPayout(double betAmount , String[] row) {
     if (row[0] == row[1] && row[1] == row[2]) {
-      switch (row[1]) {
-        case "🍒" -> return 2 * betAmount * 2;
-        case "🍉" -> return 2 * betAmount * 3;
-        case "🍋" -> return 2 * betAmount * 4;
-        case "🔔" -> return 2 * betAmount * 5;
-        case "⭐" -> return 2 * betAmount * 6;
-        default -> return 0;
-      }
+      return switch (row[1]) {
+        case "🍒" ->  betAmount * 2;
+        case "🍉" ->  betAmount * 3;
+        case "🍋" ->  betAmount * 4;
+        case "🔔" ->  betAmount * 5;
+        case "⭐" ->  betAmount * 6;
+        default ->  0;
+      };
     }
     else if (row[0] == row[1] || row[1] == row[2]) {
-      switch (row[1]) {
-        case "🍒" -> return  betAmount * 1;
-        case "🍉" -> return  betAmount * 2;
-        case "🍋" -> return  betAmount * 3;
-        case "🔔" -> return  betAmount * 4;
-        case "⭐" -> return  betAmount * 5;
-        default -> return 0;
-      }
+      return  switch (row[1]) {
+        case "🍒" ->  betAmount * 1;
+        case "🍉" ->  betAmount * 2;
+        case "🍋" ->  betAmount * 3;
+        case "🔔" ->  betAmount * 4;
+        case "⭐" ->  betAmount * 5;
+        default ->  0;
+      };
     }
     return 0;
   }

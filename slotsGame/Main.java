@@ -35,6 +35,7 @@ class Main {
       }
       else if(betAmount > balance) {
         System.out.println("Insufficient Funds!!");
+        continue;
       }
       else {
         balance -= betAmount;
@@ -55,6 +56,21 @@ class Main {
         System.out.println("New Balance: " + balance);
       }
       
+
+      System.out.print("Would you like to play again: ");
+      playAgain = scanner.nextLine().toLowerCase();
+
+      if(playAgain.equals("no")) {
+        System.out.println("Exiting!!");
+        break;
+      }
+      else if (playAgain.equals("yes")) {
+        continue;
+      }
+      else {
+        System.out.println("Invalid Input");
+        continue;
+      }
     }
 
     scanner.close();
